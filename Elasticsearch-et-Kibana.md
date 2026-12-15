@@ -16,9 +16,8 @@ curl localhost:9200/waterbody_stats/_count          # nombre de documents (562)
 curl localhost:9200/waterbody_stats/_doc/lake_der_001_2025-08   # un document
 ```
 
-Les calculs de l'API utilisent les **agrégations** d'Elasticsearch : `terms` (regrouper par lac ou par mois),
-`avg` (moyenne), `date_range` (périodes), `bucket_script` (calcul d'un pourcentage), `top_hits`
-(les dernières mesures). Voir [[API]].
+L'API demande à Elasticsearch les mesures fiables d'un lac, triées par date, puis fait les calculs
+(moyennes, variations) en Python. Voir [[API]].
 
 ## Kibana
 

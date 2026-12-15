@@ -17,7 +17,7 @@ cd waterscope
 
 Le script est **idempotent** (on peut le relancer sans risque). Il :
 1. vérifie que Docker est installé ;
-2. crée les dossiers `logs` et `config` ;
+2. crée le dossier `logs` ;
 3. crée le fichier `.env` s'il n'existe pas ;
 4. lance Elasticsearch et Kibana ;
 5. crée l'index `waterbody_stats` ;

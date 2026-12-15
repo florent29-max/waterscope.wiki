@@ -38,7 +38,6 @@ Le modèle ne décide pas **combien** il y a d'anomalies, mais **lesquelles**.
 
 | Fichier | Contenu |
 |---|---|
-| `anomalies_essai.py` | premier essai en ligne de commande : `python anomalies_essai.py lake_der_001` |
 | `main.py` | endpoint `GET /api/waterbodies/{id}/anomalies?sensibilite=0.05` |
 | `dashboard.py` | anomalies en rouge sur le nuage de points + tableau |
 | `test_api.py` | 6 tests |

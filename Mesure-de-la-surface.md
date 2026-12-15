@@ -25,7 +25,7 @@ les autres pixels (nuages, ombres, neige…) sont **ignorés**.
 
 On ne prend aussi que les images couvertes à moins de **20 % de nuages** (`maxCloudCoverage`).
 
-## Le calcul (dans `sentinel.py`)
+## Le calcul (dans `ingestion.py`)
 
 On envoie à la **Statistical API** :
 - la zone (un rectangle autour du lac),

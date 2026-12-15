@@ -28,8 +28,7 @@ Renvoie `nombre_mesures` et `serie` (date, surface, fiabilité). **404** si aucu
 ## Question 2 – Surface actuelle vs moyenne du même mois
 
 1. Dernière mesure fiable du lac (tri par date décroissante, 1 résultat).
-2. Moyenne (`avg`) des mesures **du même mois**, les **années précédentes** (script
-   `getMonthValue() == mois` + date strictement antérieure).
+2. Moyenne des mesures **du même mois**, les **années précédentes**.
 
 Renvoie la surface actuelle, la moyenne historique, le `nombre_annees` et l'`ecart_pct`.
 Exemple (oct. 2026) : mer d'Aral **−17,7 %** par rapport à la moyenne de 9 ans.
@@ -38,17 +37,17 @@ Exemple (oct. 2026) : mer d'Aral **−17,7 %** par rapport à la moyenne de 9 an
 
 Pour chaque lac, moyenne des **3 derniers mois** comparée à la moyenne des **mêmes 3 mois, N mois plus tôt**.
 Comparer les mêmes mois évite de confondre une baisse avec la saison (le Der est vidé chaque automne).
-Tout est calculé dans Elasticsearch : `terms` par lac → `date_range` → `avg` → `bucket_script` (%).
+La fonction `lire_mesures` lit les mesures dans Elasticsearch, puis la moyenne et la variation sont calculées en Python.
 Renvoie les lacs dont la baisse dépasse `seuil` %.
 
 ## Question 4 – Alertes de changement rapide
 
-Pour chaque lac, les **2 dernières mesures fiables** (`top_hits`). Alerte si elles sont espacées de
+Pour chaque lac, les **2 dernières mesures fiables**. Alerte si elles sont espacées de
 **31 jours au plus** et si la variation (hausse **ou** baisse) dépasse `seuil` %.
 
 ## Question 5 – Cycle annuel moyen
 
-Agrégation par **mois de l'année** (script `getMonthValue()`, `value_type: long` pour trier 1, 2, … 12)
+Les mesures sont regroupées par **mois de l'année** (de 1 à 12)
 → moyenne de la surface. Montre par exemple que le Der est plein de mars à août (≈ 4 000 ha) et
 vidé en octobre (≈ 2 400 ha).
 
