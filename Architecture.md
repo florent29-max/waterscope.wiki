@@ -18,7 +18,7 @@
 | Brique | Rôle | Fichier |
 |---|---|---|
 | **Sentinel Hub** (Copernicus Data Space Ecosystem) | fournit les statistiques des images Sentinel-2 | – |
-| **Ingestion** | demande à Sentinel Hub la fraction d'eau de chaque lac, mois par mois, et l'enregistre | `ingestion.py`, `lacs.py` |
+| **Ingestion** | demande à Sentinel Hub la fraction d'eau de chaque lac, mois par mois, et l'enregistre | `ingestion.py`, `base.py`, `lacs.py` |
 | **Elasticsearch 8.11** | base de données : on n'y stocke que les **résultats** (pas les images) | `docker-compose.yml` |
 | **Kibana 8.11** | visualisation rapide des mesures | `docker-compose.yml` |
 | **API FastAPI** | répond aux questions en interrogant **uniquement Elasticsearch** | `main.py` |

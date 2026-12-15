@@ -8,9 +8,10 @@ taux minimal de pixels visibles pour qu'une mesure soit utilisée.
 | Q | Endpoint | Paramètres (défaut) |
 |---|---|---|
 | – | `GET /` | – |
+| – | `GET /api/waterbodies` (liste des lacs, pour la carte) | – |
 | 1 | `GET /api/waterbodies/{id}/surface-area` | `date_debut`, `date_fin`, `visible_min` |
 | 2 | `GET /api/waterbodies/{id}/vs-normal` | `visible_min` |
-| 3 | `GET /api/analytics/drought-risk` | `seuil` (40), `mois` (12), `visible_min` |
+| 3 | `GET /api/analytics/drought-risk` | `seuil` (40), `mois` (12), `region`, `visible_min` |
 | 4 | `GET /api/analytics/alerts` | `seuil` (25), `visible_min` |
 | 5 | `GET /api/waterbodies/{id}/annual-cycle` | `visible_min` |
 | 8 | `GET /api/waterbodies/{id}/anomalies` | `sensibilite` (0.05), `visible_min` |
@@ -37,8 +38,10 @@ Exemple (oct. 2026) : mer d'Aral **−17,7 %** par rapport à la moyenne de 9 an
 
 Pour chaque lac, moyenne des **3 derniers mois** comparée à la moyenne des **mêmes 3 mois, N mois plus tôt**.
 Comparer les mêmes mois évite de confondre une baisse avec la saison (le Der est vidé chaque automne).
-La fonction `lire_mesures` lit les mesures dans Elasticsearch, puis la moyenne et la variation sont calculées en Python.
-Renvoie les lacs dont la baisse dépasse `seuil` %.
+Tout est calculé par Elasticsearch : un paquet par lac (`terms`), deux périodes (`date_range`), la moyenne de
+chacune (`avg`), puis la variation en % (`bucket_script`).
+Renvoie les lacs dont la baisse dépasse `seuil` %. Avec `region` (ex. `region=Grand Est`), seuls les lacs de
+cette région sont étudiés.
 
 ## Question 4 – Alertes de changement rapide
 

@@ -13,10 +13,10 @@ y a-t-il une mesure anormale ?*
 2. [[Installation et lancement]] – installer, lancer, ajouter un lac
 3. [[Mesure de la surface]] – comment on calcule la surface d'eau avec le NDWI
 4. [[Elasticsearch et Kibana]] – le stockage et la visualisation des mesures
-5. [[API]] – les 7 endpoints FastAPI (questions 1 à 5 et 8)
+5. [[API]] – les 8 endpoints FastAPI (questions 1 à 5 et 8)
 6. [[Tableau de bord]] – l'interface Streamlit
 7. [[Détection d'anomalies]] – le machine learning (Isolation Forest)
-8. [[Tests]] – les 27 tests Pytest
+8. [[Tests]] – les 32 tests Pytest
 9. [[Résultats et limites]] – ce que montrent les données, et ce qui reste imparfait
 
 ## Le projet en chiffres
@@ -26,8 +26,8 @@ y a-t-il une mesure anormale ?*
 | Lacs suivis | 5 (mer d'Aral, Lake Mead, lac du Der, Serre-Ponçon, lac d'Annecy) |
 | Période | 2017 → 2026, une mesure par mois |
 | Mesures stockées | 562 |
-| Endpoints de l'API | 7 |
-| Tests Pytest | 27 |
+| Endpoints de l'API | 8 |
+| Tests Pytest | 32 |
 | Conteneurs Docker | 3 (Elasticsearch, Kibana, ingestion) |
 
 ## Le plan suivi (4 mois)

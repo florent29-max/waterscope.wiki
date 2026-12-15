@@ -11,7 +11,7 @@ Une liste déroulante (noms lus dans `lacs.py`), puis :
 
 | Section | Question | Affichage |
 |---|---|---|
-| Évolution de la surface d'eau | 1 | courbe (`st.line_chart`) |
+| Évolution de la surface d'eau | 1 | courbe (`st.line_chart`), curseur pour le nombre d'années |
 | Comparaison avec les années précédentes | 2 | chiffre + écart en vert/rouge (`st.metric`) |
 | Cycle annuel moyen | 5 | barres de janvier à décembre (`st.bar_chart`) |
 | Détection d'anomalies | 8 | nuage de points, anomalies en **rouge** + tableau, curseur « part des mesures à signaler » |
@@ -20,7 +20,8 @@ Une liste déroulante (noms lus dans `lacs.py`), puis :
 
 | Section | Question | Réglages |
 |---|---|---|
-| Lacs en forte baisse | 3 | curseurs : baisse minimale (5–80 %), nombre de mois (12–108) |
+| Carte des lacs | – | – |
+| Lacs en forte baisse | 3 | région ; curseurs : baisse minimale (5–80 %), nombre de mois (12–108) |
 | Alertes : changement rapide en 30 jours | 4 | curseur : changement minimal (5–50 %) |
 
 ## Messages d'erreur

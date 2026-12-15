@@ -16,12 +16,12 @@ cd waterscope
 ```
 
 Le script est **idempotent** (on peut le relancer sans risque). Il :
-1. vérifie que Docker est installé ;
+1. vérifie que Docker est installé (et propose de l'installer sous Linux) ;
 2. crée le dossier `logs` ;
 3. crée le fichier `.env` s'il n'existe pas ;
 4. lance Elasticsearch et Kibana ;
-5. crée l'index `waterbody_stats` ;
-6. crée l'environnement Python `venv` et installe `requirements.txt`.
+5. crée l'environnement Python `venv` et installe `requirements.txt` ;
+6. crée l'index `waterbody_stats` (avec `base.py`).
 
 Il faut ensuite écrire ses identifiants dans `.env` :
 
@@ -56,7 +56,7 @@ SENTINEL_CLIENT_SECRET=...
 
 | Je veux… | Commande |
 |---|---|
-| ingérer tous les lacs (période par défaut) | `docker compose run --rm ingestion` |
+| ingérer tous les lacs (de 2017 au dernier mois complet) | `docker compose run --rm ingestion` |
 | ingérer un seul lac | `docker compose run --rm ingestion python ingestion.py lake_der_001` |
 | ingérer un lac sur une période | `python ingestion.py lake_der_001 2017-01-01 2024-10-01` (fin exclue) |
 | reconstruire l'image après une modification du code | `docker compose build ingestion` |
@@ -68,7 +68,7 @@ Les journaux sont écrits dans `logs/waterscope.log`.
 1. Dessiner un rectangle autour du lac sur https://geojson.io et noter ses coordonnées.
 2. Ajouter une ligne dans `lacs.py` :
    ```python
-   {"id": "lake_annecy_001", "nom": "Lac d'Annecy", "bbox": [6.113, 45.786, 6.268, 45.905]},
+   {"id": "lake_annecy_001", "nom": "Lac d'Annecy", "region": "Auvergne-Rhone-Alpes", "bbox": [6.113, 45.786, 6.268, 45.905]},
    ```
    (`bbox` = `[longitude min, latitude min, longitude max, latitude max]`)
 3. Ingérer ce lac : `docker compose build ingestion` puis

@@ -30,4 +30,3 @@ sur un quota gratuit de 30 000 par mois (≈ 3 %).
 - Utiliser le **contour exact** de chaque lac au lieu d'un rectangle
 - **Ingestion planifiée** chaque mois (cron)
 - Comparer chaque lac **aux autres lacs** dans la détection d'anomalies
-- Ajouter une **région** à chaque lac pour filtrer

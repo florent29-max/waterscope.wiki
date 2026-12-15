@@ -17,7 +17,11 @@ curl localhost:9200/waterbody_stats/_doc/lake_der_001_2025-08   # un document
 ```
 
 L'API demande à Elasticsearch les mesures fiables d'un lac, triées par date, puis fait les calculs
-(moyennes, variations) en Python. Voir [[API]].
+(moyennes, variations) en Python. Pour la question 3, c'est Elasticsearch qui calcule, avec les agrégations
+`terms`, `date_range`, `avg` et `bucket_script`. Voir [[API]].
+
+Le fichier `base.py` contient la connexion, le test de santé du serveur, la création de l'index et les
+opérations de base sur une mesure (enregistrer, lire, modifier, supprimer).
 
 ## Kibana
 
